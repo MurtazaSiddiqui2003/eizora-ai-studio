@@ -68,7 +68,7 @@ async function generateCloudflare(messages: ChatMessage[]): Promise<ProviderRepl
   const accountId = requiredEnv("CLOUDFLARE_ACCOUNT_ID");
   const apiToken = requiredEnv("CLOUDFLARE_API_TOKEN");
   const model = process.env.CLOUDFLARE_MODEL || "@cf/meta/llama-3.1-8b-instruct";
-  const url = `https://api.cloudflare.com/client/v4/accounts/${accountId}/ai/run/${encodeURIComponent(model)}`;
+  const url = `https://api.cloudflare.com/client/v4/accounts/${accountId}/ai/run/${model}`;
   const response = await fetch(url, {
     method: "POST",
     headers: {
