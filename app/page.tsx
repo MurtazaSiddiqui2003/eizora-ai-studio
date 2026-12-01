@@ -1,0 +1,35 @@
+"use client";
+import { useState } from "react";
+import { ArrowUp, Bot, ChevronDown, Code2, FileText, ImagePlus, Lightbulb, Menu, MessageSquarePlus, Plus, Search, Settings2, Sparkles, WandSparkles } from "lucide-react";
+const suggestions = [
+  { icon: Lightbulb, title: "Brainstorm ideas", detail: "Explore concepts and possibilities" },
+  { icon: Code2, title: "Write code", detail: "Build, debug, and understand code" },
+  { icon: FileText, title: "Work with documents", detail: "Summarize and analyze files" },
+  { icon: WandSparkles, title: "Create something", detail: "Turn your ideas into reality" },
+];
+export default function Home() {
+  const [message, setMessage] = useState("");
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  return (
+    <main className="flex min-h-screen bg-[#0b0d12] text-[#f5f7fb]">
+      <aside className={`fixed inset-y-0 left-0 z-30 flex w-[264px] flex-col border-r border-white/[0.07] bg-[#0e1118] p-4 transition-transform md:static md:translate-x-0 ${sidebarOpen ? "translate-x-0" : "-translate-x-full"}`}>
+        <div className="mb-8 flex items-center gap-3 px-1"><div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600"><Bot size={22}/></div><div><div className="text-sm font-bold tracking-[0.12em]">EIZORA</div><div className="text-xs text-blue-400">AI STUDIO</div></div></div>
+        <button className="flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold hover:bg-blue-500"><MessageSquarePlus size={17}/>New conversation</button>
+        <div className="mt-8 flex items-center justify-between px-2 text-xs font-semibold uppercase tracking-wider text-slate-500"><span>Workspace</span><Search size={14}/></div>
+        <nav className="mt-3 space-y-1"><button className="flex w-full items-center gap-3 rounded-lg bg-white/[0.07] px-3 py-2.5 text-left text-sm"><Sparkles size={16} className="text-blue-400"/>Personal AI</button><button className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm text-slate-400 hover:bg-white/[0.05]"><Bot size={16}/>My chatbots</button></nav>
+        <div className="mt-8 px-2 text-xs font-semibold uppercase tracking-wider text-slate-500">Recent conversations</div><div className="mt-3 rounded-lg px-3 py-2 text-sm text-slate-500">No conversations yet</div>
+        <div className="mt-auto border-t border-white/[0.07] pt-4"><button className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-slate-400 hover:bg-white/[0.05]"><Settings2 size={17}/>Settings</button><div className="mt-3 flex items-center gap-3 rounded-xl bg-white/[0.04] p-3"><div className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-500/15 text-sm font-semibold text-blue-300">E</div><div><div className="text-sm font-medium">Guest workspace</div><div className="text-xs text-slate-500">Local session</div></div><ChevronDown size={15} className="ml-auto text-slate-500"/></div></div>
+      </aside>
+      {sidebarOpen && <button aria-label="Close navigation" onClick={() => setSidebarOpen(false)} className="fixed inset-0 z-20 bg-black/60 md:hidden"/>}
+      <section className="flex min-h-screen min-w-0 flex-1 flex-col">
+        <header className="flex h-[68px] items-center justify-between border-b border-white/[0.07] px-5 md:px-8"><div className="flex items-center gap-3"><button aria-label="Open navigation" onClick={() => setSidebarOpen(true)} className="rounded-lg p-2 text-slate-400 md:hidden"><Menu size={19}/></button><div className="text-sm font-medium text-slate-300">Personal AI</div><span className="rounded-md border border-white/10 px-2 py-1 text-[11px] text-slate-500">Preview</span></div><button className="flex items-center gap-2 rounded-lg border border-white/10 px-3 py-2 text-xs text-slate-300 hover:bg-white/[0.05]"><Sparkles size={14} className="text-blue-400"/>Select model<ChevronDown size={13}/></button></header>
+        <div className="flex flex-1 flex-col items-center justify-center px-5 pb-12 pt-14"><div className="mb-7 flex h-14 w-14 items-center justify-center rounded-2xl border border-blue-400/20 bg-blue-500/10 text-blue-400"><Sparkles size={27}/></div><div className="mb-3 text-center text-xs font-semibold uppercase tracking-[0.22em] text-blue-400">Your intelligence workspace</div><h1 className="max-w-2xl text-center text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl">What can I help you <span className="bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text text-transparent">with today?</span></h1><p className="mt-4 max-w-lg text-center text-sm leading-6 text-slate-400 sm:text-base">Think, create, explore, and get things done. Your AI workspace starts here.</p>
+          <div className="mt-12 grid w-full max-w-2xl grid-cols-1 gap-3 sm:grid-cols-2">{suggestions.map(({icon: Icon,title,detail})=><button key={title} onClick={()=>setMessage(title)} className="group rounded-xl border border-white/[0.08] bg-white/[0.025] p-4 text-left transition hover:border-blue-400/30 hover:bg-blue-500/[0.05]"><Icon size={19} className="mb-4 text-blue-400"/><div className="text-sm font-medium text-slate-200">{title}</div><div className="mt-1 text-xs text-slate-500">{detail}</div></button>)}</div>
+          <form onSubmit={e=>e.preventDefault()} className="mt-8 w-full max-w-2xl rounded-2xl border border-white/[0.12] bg-[#11151e] p-3 shadow-2xl focus-within:border-blue-400/40"><textarea value={message} onChange={e=>setMessage(e.target.value)} onKeyDown={e=>{if(e.key==="Enter"&&!e.shiftKey)e.preventDefault();}} placeholder="Message Eizora AI..." rows={2} className="w-full resize-none bg-transparent px-2 py-2 text-sm text-white outline-none placeholder:text-slate-600"/><div className="flex items-center justify-between px-1 pt-2"><div className="flex items-center gap-1"><button type="button" aria-label="Add attachment" className="rounded-lg p-2 text-slate-500 hover:bg-white/[0.06]"><Plus size={17}/></button><button type="button" aria-label="Add image" className="rounded-lg p-2 text-slate-500 hover:bg-white/[0.06]"><ImagePlus size={17}/></button><span className="ml-2 text-[11px] text-slate-600">AI responses arrive in Milestone 2</span></div><button type="submit" disabled={!message.trim()} aria-label="Send message" className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 text-white hover:bg-blue-500 disabled:opacity-40"><ArrowUp size={18}/></button></div></form>
+          <p className="mt-4 text-center text-[11px] text-slate-600">AI can make mistakes. Verify important information.</p>
+        </div>
+        <footer className="border-t border-white/[0.06] px-5 py-4 text-center text-[11px] tracking-wide text-slate-600">EIZORA AI STUDIO <span className="mx-2">·</span> WE BUILD. WE IMPROVE. WE GROW.</footer>
+      </section>
+    </main>
+  );
+}
