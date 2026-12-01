@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import {
   ArrowUp,
   Bot,
-  Check,
   ChevronDown,
   Code2,
   FileText,
@@ -13,7 +12,6 @@ import {
   Menu,
   MessageSquarePlus,
   Plus,
-  Settings2,
   Sparkles,
   WandSparkles,
   X,
