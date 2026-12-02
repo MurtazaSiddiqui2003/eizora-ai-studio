@@ -142,7 +142,7 @@ export async function searchWebEvidence(apiKey: string, query: string): Promise<
   const lowerQuery = query.toLowerCase();
   const officialDomains = [...new Set(
     Object.entries(OFFICIAL_DOMAINS)
-      .filter(([term]) => new RegExp(`(^|[^a-z0-9])${term.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\$&")}([^a-z0-9]|$)`, "i").test(lowerQuery))
+      .filter(([term]) => lowerQuery.split(/[^a-z0-9]+/).includes(term))
       .flatMap(([, domains]) => domains),
   )].slice(0, 8);
 
