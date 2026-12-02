@@ -11,13 +11,15 @@ Eizora AI Studio is an AI workspace planned to bring personal AI conversations a
 - Premium dark interface with responsive navigation.
 - Guest-first workspace foundation.
 
-### Milestone 2 — Personal AI engine + web search
+### Milestone 2 — Personal AI engine + web search + web search
 - Working personal chat through a server-side API route.
 - Provider-independent AI gateway.
 - Groq adapter enabled as the default provider.
 - Optional Cloudflare Workers AI and Google Gemini adapters.
 - Browser-local conversation persistence.
-- Request validation, provider error handling and server-only API credentials.\n- Optional Tavily web search with source links and source-grounded answers.\n- Search is user-controlled per message to avoid unnecessary API-credit usage.
+- Request validation, provider error handling and server-only API credentials.
+- Optional Tavily web search with source links and source-grounded answers.
+- Search is user-controlled per message to avoid unnecessary API-credit usage.\n- Optional Tavily web search with source links and source-grounded answers.\n- Search is user-controlled per message to avoid unnecessary API-credit usage.
 
 ## Stack
 
@@ -58,7 +60,8 @@ Groq is the default provider. Cloudflare Workers AI and Gemini are selectable in
 | CLOUDFLARE_ACCOUNT_ID | Cloudflare account ID |
 | CLOUDFLARE_API_TOKEN | Cloudflare API token with Workers AI access |
 | CLOUDFLARE_MODEL | Cloudflare Workers AI model ID |
-| GOOGLE_AI_API_KEY | Google AI Studio API key |\n| TAVILY_API_KEY | Tavily web search API key |
+| GOOGLE_AI_API_KEY | Google AI Studio API key |
+| TAVILY_API_KEY | Tavily web search API key |\n| TAVILY_API_KEY | Tavily web search API key |
 | GEMINI_MODEL | Gemini model ID |
 
 Never commit real API keys. Add them to your local environment file or the deployment platform's encrypted environment-variable settings. Keep all provider keys server-side.
@@ -73,7 +76,8 @@ Never commit real API keys. Add them to your local environment file or the deplo
 ## Current limitations
 
 - Conversations are stored in the current browser's local storage; there is no account-based cloud sync yet.
-- The chat currently returns complete responses rather than streaming tokens.\n- Web search must be enabled by the user for each message and depends on Tavily availability and account limits.
+- The chat currently returns complete responses rather than streaming tokens.
+- Web search must be enabled by the user for each message and depends on Tavily availability and account limits.\n- Web search must be enabled by the user for each message and depends on Tavily availability and account limits.
 - Provider availability and free-tier limits depend on each provider's current account terms.
 - Business chatbot builder, knowledge-base ingestion, analytics, team workspaces and website embed are planned milestones.
 
