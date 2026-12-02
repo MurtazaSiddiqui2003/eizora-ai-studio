@@ -11,6 +11,10 @@ export type WebSource = {
   title: string;
   url: string;
   content: string;
+  domain: string;
+  sourceType: "official" | "government-academic" | "publisher" | "other";
+  score?: number;
+  publishedDate?: string;
 };
 
 export type ProviderReply = {
