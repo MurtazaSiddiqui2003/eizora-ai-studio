@@ -14,7 +14,7 @@ const OFFICIAL_DOMAINS: Record<string, string[]> = {
   openai: ["openai.com"],
   chatgpt: ["openai.com"],
   gpt: ["openai.com"],
-  google: ["ai.google.dev", "blog.google", "cloud.google.com", "support.google.com"],
+  google: ["google.com", "ai.google.dev", "blog.google", "cloud.google.com", "support.google.com"],
   gemini: ["ai.google.dev", "blog.google", "cloud.google.com"],
   anthropic: ["anthropic.com", "claude.com"],
   claude: ["anthropic.com", "claude.com"],
@@ -49,9 +49,9 @@ function matchesDomain(host: string, domain: string): boolean {
   return host === domain || host.endsWith(`.${domain}`);
 }
 
-function classifySource(host: string, officialDomains: string[]): WebSource["sourceType"] {
+function classifySource(host: string): WebSource["sourceType"] {
   if (KNOWN_OFFICIAL_DOMAINS.some((domain) => matchesDomain(host, domain))) return "official";
-  if (host.endsWith(".gov") || host.includes(".gov.") || host.endsWith(".edu") || host.includes(".edu.")) {
+  if (host === "gov.uk" || host.endsWith(".gov.uk") || host.endsWith(".gov") || host.includes(".gov.") || host.endsWith(".edu") || host.includes(".edu.") || host.endsWith(".ac.uk")) {
     return "government-academic";
   }
   if ([...ESTABLISHED_PUBLISHERS].some((domain) => matchesDomain(host, domain))) return "publisher";
@@ -84,7 +84,7 @@ function parseResult(item: TavilyResult, officialDomains: string[]): WebSource |
       url: url.toString(),
       content: item.content.slice(0, 2200),
       domain: host,
-      sourceType: classifySource(host, officialDomains),
+      sourceType: classifySource(host),
       ...(score === undefined ? {} : { score }),
       ...(publishedDate ? { publishedDate } : {}),
     };
