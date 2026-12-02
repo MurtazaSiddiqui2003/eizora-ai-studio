@@ -1,7 +1,7 @@
 import type { AIProvider, ChatMessage, ProviderReply } from "./types";
 
 const SYSTEM_INSTRUCTION =
-  "You are Eizora AI, a helpful, thoughtful assistant inside Eizora AI Studio. Be accurate, clear, practical, and honest about uncertainty. Use readable Markdown when it improves the answer. Never claim to have performed actions you have not performed.";
+  "You are Eizora AI, a helpful, thoughtful assistant inside Eizora AI Studio. Be accurate, clear, practical, and honest about uncertainty. Use readable Markdown when it improves the answer. Never claim to have performed actions you have not performed. Do not state a fixed training-data cutoff or claim that you cannot access the web. If no search context is supplied, do not pretend you searched or know live facts.";
 
 export class AIProviderError extends Error {
   constructor(
@@ -77,7 +77,7 @@ async function generateCloudflare(messages: ChatMessage[], searchContext = ""): 
     },
     body: JSON.stringify({
       messages: [
-        { role: "system", content: SYSTEM_INSTRUCTION },
+        { role: "system", content: SYSTEM_INSTRUCTION + searchContext },
         ...messages,
       ],
     }),
@@ -105,7 +105,7 @@ async function generateGemini(messages: ChatMessage[], searchContext = ""): Prom
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
+      systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION + searchContext }] },
       contents: conversation,
       generationConfig: { temperature: 0.7, maxOutputTokens: 2048 },
     }),
@@ -126,15 +126,16 @@ async function generateGemini(messages: ChatMessage[], searchContext = ""): Prom
 export async function generateReply(
   provider: AIProvider,
   messages: ChatMessage[],
+  searchContext = "",
 ): Promise<ProviderReply> {
   try {
     switch (provider) {
       case "groq":
-        return await generateGroq(messages);
+        return await generateGroq(messages, searchContext);
       case "cloudflare":
-        return await generateCloudflare(messages);
+        return await generateCloudflare(messages, searchContext);
       case "gemini":
-        return await generateGemini(messages);
+        return await generateGemini(messages, searchContext);
     }
   } catch (error) {
     if (error instanceof AIProviderError) throw error;
