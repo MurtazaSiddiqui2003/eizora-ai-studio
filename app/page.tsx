@@ -36,7 +36,7 @@ const STORAGE_KEY = "eizora-ai-studio:personal-chat:v1";
 export default function Home() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
-  const [provider, setProvider] = useState<AIProvider>("groq");
+  const [provider, setProvider] = useState<AIProvider>("groq");\n  const [searchWeb, setSearchWeb] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [hydrated, setHydrated] = useState(false);
@@ -90,7 +90,7 @@ export default function Home() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           provider,
-          messages: nextMessages.slice(-30),
+          messages: nextMessages.slice(-30),\n          searchWeb,
         }),
       });
       const data = await response.json();
@@ -100,7 +100,7 @@ export default function Home() {
       if (typeof data.message !== "string" || !data.message.trim()) {
         throw new Error("The AI returned an empty response. Please try again.");
       }
-      setMessages((current) => [...current, { role: "assistant", content: data.message }]);
+      setMessages((current) => [...current, { role: "assistant", content: data.message, sources: Array.isArray(data.sources) ? data.sources : [] }]);
       setLastModel(typeof data.model === "string" ? data.model : "");
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "Something went wrong. Please try again.");
@@ -114,7 +114,7 @@ export default function Home() {
     setMessages([]);
     setInput("");
     setError("");
-    setLastModel("");
+    setLastModel("");\n    setSearchWeb(false);
     setSidebarOpen(false);
     textareaRef.current?.focus();
   }
