@@ -34,7 +34,7 @@ async function readProviderError(response: Response): Promise<never> {
   throw new AIProviderError(`The AI provider returned an error (${response.status}). Please try again.`, 502);
 }
 
-async function generateGroq(messages: ChatMessage[]): Promise<ProviderReply> {
+async function generateGroq(messages: ChatMessage[], searchContext = ""): Promise<ProviderReply> {
   const apiKey = requiredEnv("GROQ_API_KEY");
   const model = process.env.GROQ_MODEL || "openai/gpt-oss-20b";
   const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
@@ -46,7 +46,7 @@ async function generateGroq(messages: ChatMessage[]): Promise<ProviderReply> {
     body: JSON.stringify({
       model,
       messages: [
-        { role: "system", content: SYSTEM_INSTRUCTION },
+        { role: "system", content: SYSTEM_INSTRUCTION + searchContext },
         ...messages,
       ],
       temperature: 0.7,
@@ -64,7 +64,7 @@ async function generateGroq(messages: ChatMessage[]): Promise<ProviderReply> {
   return { text, model: data.model || model };
 }
 
-async function generateCloudflare(messages: ChatMessage[]): Promise<ProviderReply> {
+async function generateCloudflare(messages: ChatMessage[], searchContext = ""): Promise<ProviderReply> {
   const accountId = requiredEnv("CLOUDFLARE_ACCOUNT_ID");
   const apiToken = requiredEnv("CLOUDFLARE_API_TOKEN");
   const model = process.env.CLOUDFLARE_MODEL || "@cf/meta/llama-3.1-8b-instruct";
@@ -93,7 +93,7 @@ async function generateCloudflare(messages: ChatMessage[]): Promise<ProviderRepl
   return { text, model };
 }
 
-async function generateGemini(messages: ChatMessage[]): Promise<ProviderReply> {
+async function generateGemini(messages: ChatMessage[], searchContext = ""): Promise<ProviderReply> {
   const apiKey = requiredEnv("GOOGLE_AI_API_KEY");
   const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
