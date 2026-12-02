@@ -6,7 +6,7 @@ export type ChatMessage = {
   content: string;
 };
 
-export type ProviderReply = {
+export type WebSource = {\n  title: string;\n  url: string;\n  content: string;\n};\n\nexport type ProviderReply = {
   text: string;
   model: string;
 };
