@@ -208,12 +208,28 @@ export default function Home() {
                       <div className="mt-4 border-t border-white/10 pt-3">
                         <div className="mb-2 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wide text-slate-400"><Globe size={13} /> Sources</div>
                         <div className="space-y-2">
-                          {message.sources.map((source, sourceIndex) => (
-                            <a key={source.url} href={source.url} target="_blank" rel="noopener noreferrer" className="block rounded-lg border border-white/[0.07] bg-white/[0.025] px-3 py-2 text-xs text-blue-300 transition hover:border-blue-400/30 hover:bg-blue-500/[0.05]">
-                              <span className="mr-2 text-slate-500">[{sourceIndex + 1}]</span>{source.title}
-                              <span className="ml-2 text-slate-600">↗</span>
-                            </a>
-                          ))}
+                          {message.sources.map((source, sourceIndex) => {
+                            const sourceLabel = source.sourceType === "official"
+                              ? "Official source"
+                              : source.sourceType === "government-academic"
+                                ? "Government / academic"
+                                : source.sourceType === "publisher"
+                                  ? "Established publisher"
+                                  : "Other source";
+                            return (
+                              <a key={source.url} href={source.url} target="_blank" rel="noopener noreferrer" className="block rounded-lg border border-white/[0.07] bg-white/[0.025] px-3 py-2 text-xs text-blue-300 transition hover:border-blue-400/30 hover:bg-blue-500/[0.05]">
+                                <div className="flex flex-wrap items-center justify-between gap-2">
+                                  <span className="min-w-0"><span className="mr-2 text-slate-500">[{sourceIndex + 1}]</span>{source.title}</span>
+                                  <span className={`rounded-md px-2 py-0.5 text-[10px] ${source.sourceType === "official" ? "bg-emerald-400/10 text-emerald-300" : "bg-white/[0.06] text-slate-400"}`}>{sourceLabel}</span>
+                                </div>
+                                <div className="mt-1 flex flex-wrap items-center gap-x-2 text-[10px] text-slate-500">
+                                  <span>{source.domain}</span>
+                                  {source.publishedDate && <span>· Published {source.publishedDate}</span>}
+                                  <span>· Open source ↗</span>
+                                </div>
+                              </a>
+                            );
+                          })}
                         </div>
                       </div>
                     )}
