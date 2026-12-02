@@ -7,6 +7,7 @@ import {
   ChevronDown,
   Code2,
   FileText,
+  Globe,
   Lightbulb,
   LoaderCircle,
   Menu,
@@ -36,7 +37,9 @@ const STORAGE_KEY = "eizora-ai-studio:personal-chat:v1";
 export default function Home() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
-  const [provider, setProvider] = useState<AIProvider>("groq");\n  const [searchWeb, setSearchWeb] = useState(false);
+  const [provider, setProvider] = useState<AIProvider>("groq");
+  const [searchWeb, setSearchWeb] = useState(false);
+  const [searchWeb, setSearchWeb] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [hydrated, setHydrated] = useState(false);
@@ -90,7 +93,9 @@ export default function Home() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           provider,
-          messages: nextMessages.slice(-30),\n          searchWeb,
+          messages: nextMessages.slice(-30),
+          searchWeb,
+          searchWeb,
         }),
       });
       const data = await response.json();
@@ -114,7 +119,9 @@ export default function Home() {
     setMessages([]);
     setInput("");
     setError("");
-    setLastModel("");\n    setSearchWeb(false);
+    setLastModel("");
+    setSearchWeb(false);
+    setSearchWeb(false);
     setSidebarOpen(false);
     textareaRef.current?.focus();
   }
@@ -200,6 +207,19 @@ export default function Home() {
                   {message.role === "assistant" && <div className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-blue-500/10 text-blue-400"><Bot size={17} /></div>}
                   <div className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-7 sm:max-w-[80%] ${message.role === "user" ? "bg-blue-600 text-white" : "border border-white/[0.07] bg-[#11151e] text-slate-200"}`}>
                     <div className="whitespace-pre-wrap break-words">{message.content}</div>
+                    {message.role === "assistant" && message.sources && message.sources.length > 0 && (
+                      <div className="mt-4 border-t border-white/10 pt-3">
+                        <div className="mb-2 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wide text-slate-400"><Globe size={13} /> Sources</div>
+                        <div className="space-y-2">
+                          {message.sources.map((source, sourceIndex) => (
+                            <a key={source.url} href={source.url} target="_blank" rel="noopener noreferrer" className="block rounded-lg border border-white/[0.07] bg-white/[0.025] px-3 py-2 text-xs text-blue-300 transition hover:border-blue-400/30 hover:bg-blue-500/[0.05]">
+                              <span className="mr-2 text-slate-500">[{sourceIndex + 1}]</span>{source.title}
+                              <span className="ml-2 text-slate-600">↗</span>
+                            </a>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </div>
               ))}
@@ -234,7 +254,12 @@ export default function Home() {
                 className="max-h-40 w-full resize-y bg-transparent px-2 py-2 text-sm leading-6 text-white outline-none placeholder:text-slate-600 disabled:opacity-60"
               />
               <div className="flex items-center justify-between px-1 pt-2">
-                <div className="flex items-center gap-2 text-[11px] text-slate-600"><span>{providerLabels[provider]}</span><span>·</span><span>Shift + Enter for a new line</span></div>
+                <div className="flex items-center gap-3">
+                  <button type="button" onClick={() => setSearchWeb((enabled) => !enabled)} disabled={loading} aria-pressed={searchWeb} className={`flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-[11px] transition ${searchWeb ? "bg-blue-500/15 text-blue-300" : "text-slate-500 hover:bg-white/[0.05] hover:text-slate-300"}`}>
+                    <Globe size={14} /> Search web {searchWeb ? "On" : "Off"}
+                  </button>
+                  <span className="hidden text-[11px] text-slate-600 sm:inline">{providerLabels[provider]}</span>
+                </div>
                 <button type="submit" disabled={!input.trim() || loading} aria-label="Send message" className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 text-white transition hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-40">
                   {loading ? <LoaderCircle size={17} className="animate-spin" /> : <ArrowUp size={18} />}
                 </button>
