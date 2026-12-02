@@ -32,6 +32,8 @@ const OFFICIAL_DOMAINS: Record<string, string[]> = {
   perplexity: ["perplexity.ai"],
 };
 
+const KNOWN_OFFICIAL_DOMAINS = [...new Set(Object.values(OFFICIAL_DOMAINS).flat())];
+
 const ESTABLISHED_PUBLISHERS = new Set([
   "reuters.com", "apnews.com", "bbc.com", "bbc.co.uk", "ft.com",
   "bloomberg.com", "wsj.com", "nytimes.com", "theverge.com",
@@ -48,7 +50,7 @@ function matchesDomain(host: string, domain: string): boolean {
 }
 
 function classifySource(host: string, officialDomains: string[]): WebSource["sourceType"] {
-  if (officialDomains.some((domain) => matchesDomain(host, domain))) return "official";
+  if (KNOWN_OFFICIAL_DOMAINS.some((domain) => matchesDomain(host, domain))) return "official";
   if (host.endsWith(".gov") || host.includes(".gov.") || host.endsWith(".edu") || host.includes(".edu.")) {
     return "government-academic";
   }
@@ -151,7 +153,10 @@ export async function searchWebEvidence(apiKey: string, query: string): Promise<
     ? tavilySearch(apiKey, `${query} official documentation announcement pricing`, officialDomains)
     : Promise.resolve([] as TavilyResult[]);
 
-  const [mainResults, officialResults] = await Promise.all([mainPromise, officialPromise]);
+  const [mainOutcome, officialOutcome] = await Promise.allSettled([mainPromise, officialPromise]);
+  if (mainOutcome.status === "rejected") throw mainOutcome.reason;
+  const mainResults = mainOutcome.value;
+  const officialResults = officialOutcome.status === "fulfilled" ? officialOutcome.value : [];
   const parsed = [...officialResults, ...mainResults]
     .map((item) => parseResult(item, officialDomains))
     .filter((item): item is WebSource => item !== null);
