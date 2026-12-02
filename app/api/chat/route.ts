@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { generateReply, AIProviderError } from "@/lib/ai/providers";
-import { isAIProvider, type ChatMessage } from "@/lib/ai/types";
+import { isAIProvider, type ChatMessage, type WebSource } from "@/lib/ai/types";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -15,7 +15,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
     }
 
-    const payload = body as { messages?: unknown; provider?: unknown };
+    const payload = body as { messages?: unknown; provider?: unknown; searchWeb?: unknown };
     const provider = payload.provider ?? process.env.AI_PROVIDER ?? "groq";
     if (!isAIProvider(provider)) {
       return NextResponse.json({ error: "Unsupported AI provider." }, { status: 400 });
@@ -58,7 +58,7 @@ export async function POST(request: NextRequest) {
       model: reply.model,
     });
   } catch (error) {
-    if (error instanceof SyntaxError) {
+    if (error instanceof Error && error.name === "TimeoutError") {\n      return NextResponse.json({ error: "Web search took too long. Please try again." }, { status: 504 });\n    }\n    if (error instanceof SyntaxError) {
       return NextResponse.json({ error: "Request body must be valid JSON." }, { status: 400 });
     }
     if (error instanceof AIProviderError) {
