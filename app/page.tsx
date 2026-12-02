@@ -39,7 +39,6 @@ export default function Home() {
   const [input, setInput] = useState("");
   const [provider, setProvider] = useState<AIProvider>("groq");
   const [searchWeb, setSearchWeb] = useState(false);
-  const [searchWeb, setSearchWeb] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [hydrated, setHydrated] = useState(false);
@@ -95,7 +94,6 @@ export default function Home() {
           provider,
           messages: nextMessages.slice(-30),
           searchWeb,
-          searchWeb,
         }),
       });
       const data = await response.json();
@@ -120,7 +118,6 @@ export default function Home() {
     setInput("");
     setError("");
     setLastModel("");
-    setSearchWeb(false);
     setSearchWeb(false);
     setSidebarOpen(false);
     textareaRef.current?.focus();
