@@ -84,7 +84,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ message: reply.text, provider, model: reply.model, sources });
   } catch (error) {
     if (error instanceof Error && error.name === "TimeoutError") {
-      return NextResponse.json({ error: "Web search took too long. Please try again." }, { status: 504 });
+      return NextResponse.json({ error: "The request took too long. Please try again." }, { status: 504 });
     }
     if (error instanceof SyntaxError) {
       return NextResponse.json({ error: "Request body must be valid JSON." }, { status: 400 });
