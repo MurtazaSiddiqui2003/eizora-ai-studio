@@ -4,9 +4,16 @@ export type ChatRole = "user" | "assistant";
 export type ChatMessage = {
   role: ChatRole;
   content: string;
+  sources?: WebSource[];
 };
 
-export type WebSource = {\n  title: string;\n  url: string;\n  content: string;\n};\n\nexport type ProviderReply = {
+export type WebSource = {
+  title: string;
+  url: string;
+  content: string;
+};
+
+export type ProviderReply = {
   text: string;
   model: string;
 };
