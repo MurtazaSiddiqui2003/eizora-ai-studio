@@ -31,7 +31,7 @@ Eizora AI Studio is an AI workspace planned to bring personal AI conversations a
 - Displays source category, domain, and available publication date in the chat.
 - Source labels are heuristics, not guarantees of accuracy. Similarity filtering is a signal, not proof that reports share an origin.
 
-## Stack
+### Milestone 4 — Search Intelligence v2 (Official Evidence Verification)\n- Builds separate targeted searches for official model catalogues/API documentation and official pricing documentation when the question asks about models or pricing.\n- Treats targeted searches as discovery attempts, not exhaustive checks of an entire vendor documentation site.\n- Explicitly distinguishes 'not found in retrieved evidence' from 'officially confirmed not to exist' or 'unavailable'.\n- Requires an official source extract to explicitly support a model or price before presenting it as officially confirmed.\n- Rejects unrelated official pages (such as sign-in pages) as evidence for model releases or pricing.\n- Keeps third-party reporting separate from vendor confirmation and warns that similar extracts may be copied or syndicated.\n\n## Stack
 
 - Next.js App Router + TypeScript
 - Tailwind CSS
@@ -89,7 +89,7 @@ Never commit real API keys. Add them to your local environment file or the deplo
 - Conversations are stored in the current browser's local storage; there is no account-based cloud sync yet.
 - The chat currently returns complete responses rather than streaming tokens.
 - Web search must be enabled by the user for each message and depends on Tavily availability and account limits.
-- Official-domain targeting currently uses a maintained list of recognized organizations; it is not a universal authority detector.
+- Official-domain targeting currently uses a maintained list of recognized organizations; it is not a universal authority detector.\n- Search Intelligence v2 performs targeted discovery searches, but does not crawl every page in a vendor's catalogue or pricing site. 'Not found' must never be reported as proof of non-existence.
 - Source categories and duplicate detection are heuristics. They do not establish truth or prove that reports are independent.
 - Search results are snippets/extracts, not a substitute for opening and reviewing every cited page.
 - Provider availability and free-tier limits depend on each provider's current account terms.
