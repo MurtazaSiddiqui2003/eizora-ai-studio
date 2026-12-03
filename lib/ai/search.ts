@@ -46,7 +46,7 @@ const ESTABLISHED_PUBLISHERS = new Set([
 ]);
 
 function getHost(url: URL): string {
-  return url.hostname.toLowerCase().replace(/^www\\./, "");
+  return url.hostname.toLowerCase().replace(/^www\./, "");
 }
 
 function matchesDomain(host: string, domain: string): boolean {
@@ -63,7 +63,7 @@ function classifySource(host: string): WebSource["sourceType"] {
 }
 
 function normalizeText(value: string): Set<string> {
-  return new Set(value.toLowerCase().replace(/https?:\\/\\/\\S+/g, " ").match(/[a-z0-9]{3,}/g) ?? []);
+  return new Set(value.toLowerCase().replace(/https?:\/\/\S+/g, " ").match(/[a-z0-9]{3,}/g) ?? []);
 }
 
 function similarity(a: string, b: string): number {
@@ -151,9 +151,9 @@ function buildSearchPlan(query: string): SearchTask[] {
   const tasks: SearchTask[] = [{ label: "general", query }];
   if (!domains.length) return tasks;
 
-  const asksAboutModels = /\\b(model|models|exist|exists|release|released|launch|launched|available|availability|catalog|catalogue|api|version|benchmark)\\b/i.test(query);
-  const asksAboutPricing = /\\b(pric|pricing|cost|token|tokens|cached|input|output|billing|rate)\\b/i.test(query);
-  const asksAboutRelease = /\\b(announce|announcement|release|released|launch|launched|when)\\b/i.test(query);
+  const asksAboutModels = /\b(model|models|exist|exists|release|released|launch|launched|available|availability|catalog|catalogue|api|version|benchmark)\b/i.test(query);
+  const asksAboutPricing = /\b(pric|pricing|cost|token|tokens|cached|input|output|billing|rate)\b/i.test(query);
+  const asksAboutRelease = /\b(announce|announcement|release|released|launch|launched|when)\b/i.test(query);
 
   if (asksAboutModels) {
     tasks.push({
@@ -191,7 +191,7 @@ export async function searchWebEvidence(apiKey: string, query: string): Promise<
   const unique: WebSource[] = [];
   const seenUrls = new Set<string>();
   for (const source of parsed) {
-    const normalizedUrl = source.url.replace(/#.*$/, "").replace(/\\/$/, "").toLowerCase();
+    const normalizedUrl = source.url.replace(/#.*$/, "").replace(/\/$/, "").toLowerCase();
     if (seenUrls.has(normalizedUrl)) continue;
     seenUrls.add(normalizedUrl);
     const duplicate = unique.some((existing) => similarity(
@@ -219,13 +219,13 @@ export async function searchWebEvidence(apiKey: string, query: string): Promise<
       `URL: ${source.url}`,
       `Search relevance score: ${source.score?.toFixed(2) ?? "not supplied"}`,
       `Extract: ${source.content}`,
-    ].join("\\n");
-  }).join("\\n\\n");
+    ].join("\n");
+  }).join("\n\n");
 
   const taskSummary = tasks.map((task, index) => {
     const count = outcomes[index].status === "fulfilled" ? outcomes[index].value.length : 0;
     return `- ${task.label}: ${count} raw results returned`;
-  }).join("\\n");
+  }).join("\n");
 
   const context = sources.length
     ? [
@@ -244,7 +244,7 @@ export async function searchWebEvidence(apiKey: string, query: string): Promise<
         "- Do not claim a source was checked if it is not included below. Do not imply a full page was reviewed when only a search extract is supplied.",
         "- Cite only the numbered sources supplied above. Never invent or alter citations. Put citations next to the claims they support.",
         "- Explain missing evidence and conflicting dates plainly. Do not infer publication dates from URLs or assume undated content is current.",
-      ].join("\\n\\n")
+      ].join("\n\n")
     : "Web search was requested but returned no usable sources. Say that no useful search results were found; do not pretend the search succeeded.";
 
   return {
