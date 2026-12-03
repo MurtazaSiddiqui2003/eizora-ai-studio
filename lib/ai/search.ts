@@ -209,7 +209,6 @@ export async function searchWebEvidence(apiKey: string, query: string): Promise<
   });
 
   const sources = unique.slice(0, 10);
-  const officialSources = sources.filter((source) => source.sourceType === "official");
   const sourceContext = sources.map((source, index) => {
     const label = source.sourceType.toUpperCase().replace("-", "/");
     return [
@@ -250,6 +249,6 @@ export async function searchWebEvidence(apiKey: string, query: string): Promise<
   return {
     sources,
     context,
-    officialSearchUsed: tasks.length > 1 && officialSources.length > 0,
+    officialSearchUsed: tasks.length > 1,
   };
 }
